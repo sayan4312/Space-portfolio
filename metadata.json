@@ -1,0 +1,6 @@
+{
+  "name": "Fluxora Landing Page",
+  "description": "A modern, dark-themed landing page with neon accents based on a design reference.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
