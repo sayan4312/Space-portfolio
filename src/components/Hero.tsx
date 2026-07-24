@@ -24,7 +24,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-md mb-8 sm:mb-10 leading-relaxed">
-            Software Developer passionate about building intelligent software, crafting exceptional user experiences, and turning ambitious ideas into real products.
+            Software Developer passionate about building  software, crafting exceptional user experiences, and turning ambitious ideas into real products.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mb-10 sm:mb-14 w-full">
