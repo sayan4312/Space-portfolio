@@ -7,23 +7,31 @@ import AboutSection from './components/AboutSection';
 import ImpactSection from './components/ImpactSection';
 import VoyagerContactSection from './components/VoyagerContactSection';
 
-const TOTAL_FRAMES = 300;
+const TOTAL_FRAMES_DESKTOP = 300;
+const TOTAL_FRAMES_MOBILE = 240;
 const FRAME_NATURAL_WIDTH = 1920;
 const FRAME_NATURAL_HEIGHT = 1080;
 
-const getFramePath = (index: number) => {
+const getDesktopFramePath = (index: number) => {
   const frameNum = (index + 1).toString().padStart(6, '0');
   return `/frames/frame_${frameNum}.jpg`;
+};
+
+const getMobileFramePath = (index: number) => {
+  const frameNum = (index + 1).toString().padStart(6, '0');
+  return `/mobile_frames/frame_${frameNum}.jpg`;
 };
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const desktopImagesRef = useRef<HTMLImageElement[]>([]);
+  const mobileImagesRef = useRef<HTMLImageElement[]>([]);
   const targetFrameRef = useRef<number>(0);
   const currentFrameRef = useRef<number>(0);
   const animFrameIdRef = useRef<number | null>(null);
   const lastPctRef = useRef<number>(-1);
+  const isMobileRef = useRef<boolean>(false);
 
   const [isAtHero, setIsAtHero] = useState<boolean>(true);
   const [scrollPercent, setScrollPercent] = useState<number>(0);
@@ -35,14 +43,23 @@ export default function App() {
   });
 
   useEffect(() => {
-    // Preload all 300 frames for the scroll animation
-    const images: HTMLImageElement[] = [];
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
+    // Preload Desktop 300 frames
+    const desktopImages: HTMLImageElement[] = [];
+    for (let i = 0; i < TOTAL_FRAMES_DESKTOP; i++) {
       const img = new Image();
-      img.src = getFramePath(i);
-      images.push(img);
+      img.src = getDesktopFramePath(i);
+      desktopImages.push(img);
     }
-    imagesRef.current = images;
+    desktopImagesRef.current = desktopImages;
+
+    // Preload Mobile 240 frames
+    const mobileImages: HTMLImageElement[] = [];
+    for (let i = 0; i < TOTAL_FRAMES_MOBILE; i++) {
+      const img = new Image();
+      img.src = getMobileFramePath(i);
+      mobileImages.push(img);
+    }
+    mobileImagesRef.current = mobileImages;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -54,6 +71,7 @@ export default function App() {
       const dpr = window.devicePixelRatio || 1;
       const width = window.innerWidth;
       const height = window.innerHeight;
+      isMobileRef.current = width < 768;
 
       canvas.width = width * dpr;
       canvas.height = height * dpr;
@@ -61,7 +79,7 @@ export default function App() {
       canvas.style.height = `${height}px`;
 
       // Match exact frame dimensions & positioning for video overlay
-      const isMobile = width < 768;
+      const isMobile = isMobileRef.current;
       let scale: number;
       let drawWidth: number;
       let drawHeight: number;
@@ -94,25 +112,29 @@ export default function App() {
     window.addEventListener('resize', handleResize);
 
     const renderFrame = () => {
+      const isMobile = isMobileRef.current;
+      const totalFrames = isMobile ? TOTAL_FRAMES_MOBILE : TOTAL_FRAMES_DESKTOP;
+      const activeImages = isMobile ? mobileImagesRef.current : desktopImagesRef.current;
+
       const diff = targetFrameRef.current - currentFrameRef.current;
       currentFrameRef.current += diff * 0.15;
 
       const frameToDraw = Math.min(
-        TOTAL_FRAMES - 1,
+        totalFrames - 1,
         Math.max(0, Math.round(currentFrameRef.current))
       );
 
-      const img = imagesRef.current[frameToDraw];
+      const img = activeImages[frameToDraw];
       let activeImg = img;
 
       if (!activeImg || !activeImg.complete || activeImg.naturalWidth === 0) {
-        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
-          const prev = imagesRef.current[frameToDraw - offset];
+        for (let offset = 1; offset < totalFrames; offset++) {
+          const prev = activeImages[frameToDraw - offset];
           if (prev && prev.complete && prev.naturalWidth > 0) {
             activeImg = prev;
             break;
           }
-          const next = imagesRef.current[frameToDraw + offset];
+          const next = activeImages[frameToDraw + offset];
           if (next && next.complete && next.naturalWidth > 0) {
             activeImg = next;
             break;
@@ -128,58 +150,63 @@ export default function App() {
         ctx.save();
         ctx.scale(dpr, dpr);
 
-        const isMobile = width < 768;
-
-        let scale: number;
-        let drawWidth: number;
-        let drawHeight: number;
-        let offsetX: number;
-        let offsetY: number;
-
         if (isMobile) {
-          scale = Math.max(width / activeImg.naturalWidth, height / activeImg.naturalHeight);
-          drawWidth = activeImg.naturalWidth * scale;
-          drawHeight = activeImg.naturalHeight * scale;
-          offsetX = (width - drawWidth) * 0.65;
-          offsetY = (height - drawHeight) / 2;
-        } else {
-          scale = Math.min(width / activeImg.naturalWidth, height / activeImg.naturalHeight);
-          drawWidth = activeImg.naturalWidth * scale;
-          drawHeight = activeImg.naturalHeight * scale;
-          offsetX = width - drawWidth;
-          offsetY = (height - drawHeight) / 2;
-        }
-
-        // 1. Fill solid pitch black background
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(0, 0, width, height);
-
-        // 2. Draw active frame
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(activeImg, offsetX, offsetY, drawWidth, drawHeight);
-
-        // 3. Adaptive background mask for mobile vs desktop
-        if (isMobile) {
-          const mobileOverlay = ctx.createLinearGradient(0, 0, 0, height);
-          mobileOverlay.addColorStop(0, 'rgba(0, 0, 0, 0.85)');
-          mobileOverlay.addColorStop(0.25, 'rgba(0, 0, 0, 0.55)');
-          mobileOverlay.addColorStop(0.75, 'rgba(0, 0, 0, 0.55)');
-          mobileOverlay.addColorStop(1, 'rgba(0, 0, 0, 0.90)');
-
-          ctx.fillStyle = mobileOverlay;
+          // Mobile Frame Rendering - Aligned to Right with Left Gradient Overlay
+          ctx.fillStyle = '#000000';
           ctx.fillRect(0, 0, width, height);
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+
+          // Fit height and align right side of frame to right edge of screen
+          const scale = Math.max(height / activeImg.naturalHeight, (width / activeImg.naturalWidth) * 0.95);
+          const drawWidth = activeImg.naturalWidth * scale;
+          const drawHeight = activeImg.naturalHeight * scale;
+          const offsetX = width - drawWidth; // Pin to right side of screen
+          const offsetY = (height - drawHeight) / 2;
+
+          ctx.drawImage(activeImg, offsetX, offsetY, drawWidth, drawHeight);
+
+          // Black Gradient Overlay on the left side for readability and smooth frame edge transition
+          const solidBlackWidth = width * 0.30;
+          const fadeEnd = width * 0.82;
+
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, solidBlackWidth, height);
+
+          const mobileGrad = ctx.createLinearGradient(solidBlackWidth - 1, 0, fadeEnd, 0);
+          mobileGrad.addColorStop(0, '#000000');
+          mobileGrad.addColorStop(0.35, 'rgba(0, 0, 0, 0.75)');
+          mobileGrad.addColorStop(0.70, 'rgba(0, 0, 0, 0.25)');
+          mobileGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+
+          ctx.fillStyle = mobileGrad;
+          ctx.fillRect(solidBlackWidth - 1, 0, fadeEnd - solidBlackWidth + 1, height);
         } else {
-          // Solid black covers 90px past frame edge to keep edge hidden while revealing more picture
+          // PC Desktop Frame Rendering (UNTOUCHED ORIGINAL LOGIC)
+          const scale = Math.min(width / activeImg.naturalWidth, height / activeImg.naturalHeight);
+          const drawWidth = activeImg.naturalWidth * scale;
+          const drawHeight = activeImg.naturalHeight * scale;
+          const offsetX = width - drawWidth;
+          const offsetY = (height - drawHeight) / 2;
+
+          // 1. Fill solid pitch black background
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, width, height);
+
+          // 2. Draw active frame
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(activeImg, offsetX, offsetY, drawWidth, drawHeight);
+
+          // 3. Desktop feather mask
           const solidBlackWidth = Math.max(width * 0.35, offsetX + 90);
           const fadeStart = solidBlackWidth - 10;
           const fadeEnd = Math.max(width * 0.58, offsetX + 420);
 
-          // 1. Solid pitch black covering left text area and 90px past left frame edge
           ctx.fillStyle = '#000000';
           ctx.fillRect(0, 0, solidBlackWidth, height);
 
-          // 2. Smooth feather gradient revealing space visuals
           const blackGrad = ctx.createLinearGradient(fadeStart, 0, fadeEnd, 0);
           blackGrad.addColorStop(0, '#000000');
           blackGrad.addColorStop(0.35, 'rgba(0, 0, 0, 0.75)');
@@ -193,9 +220,9 @@ export default function App() {
         ctx.restore();
       }
 
-      // Smooth real-time progress bar calculation bound to canvas frame rendering
+      // Progress bar calculation
       const curFrame = Math.round(currentFrameRef.current);
-      const curPct = Math.min(100, Math.max(0, Math.round((curFrame / (TOTAL_FRAMES - 1)) * 100)));
+      const curPct = Math.min(100, Math.max(0, Math.round((curFrame / (totalFrames - 1)) * 100)));
       if (curPct !== lastPctRef.current) {
         lastPctRef.current = curPct;
         setScrollPercent(curPct);
@@ -210,7 +237,6 @@ export default function App() {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
-      // Toggle Hero Background Video vs Scroll Animation Canvas
       if (scrollTop < 120) {
         setIsAtHero(true);
       } else {
@@ -218,8 +244,10 @@ export default function App() {
       }
 
       if (maxScroll <= 0) return;
+      const isMobile = isMobileRef.current;
+      const totalFrames = isMobile ? TOTAL_FRAMES_MOBILE : TOTAL_FRAMES_DESKTOP;
       const scrollableProgress = Math.min(1, Math.max(0, (scrollTop - 120) / (maxScroll - 120)));
-      targetFrameRef.current = scrollableProgress * (TOTAL_FRAMES - 1);
+      targetFrameRef.current = scrollableProgress * (totalFrames - 1);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

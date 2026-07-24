@@ -1,4 +1,4 @@
-import { Link2, Layers, Github, Radio, CheckCircle2, Briefcase, ArrowRight } from "lucide-react";
+import { ExternalLink, Link2, Layers, Github, Radio, CheckCircle2, Briefcase, ArrowRight } from "lucide-react";
 
 export default function ImpactSection() {
   return (
@@ -68,9 +68,14 @@ export default function ImpactSection() {
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
                 <Layers size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
-              <a href="https://github.com/sayan4312" target="_blank" rel="noreferrer" title="View Campusnix on GitHub" className="w-9 h-9 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-700 transition-all">
-                <Github size={16} />
-              </a>
+              <div className="flex items-center gap-2">
+                <a href="https://campusnix.vercel.app/" target="_blank" rel="noreferrer" title="Live Demo - Campusnix" className="w-9 h-9 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-orange-400 hover:bg-zinc-700 transition-all">
+                  <ExternalLink size={16} />
+                </a>
+                <a href="https://github.com/sayan4312/Campusnix" target="_blank" rel="noreferrer" title="View Campusnix on GitHub" className="w-9 h-9 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-700 transition-all">
+                  <Github size={16} />
+                </a>
+              </div>
             </div>
 
             <div className="text-blue-400 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-1">Featured Project 01</div>
@@ -90,32 +95,37 @@ export default function ImpactSection() {
           </div>
         </div>
 
-        {/* Card 3 - Project 02: Bridge */}
+        {/* Card 3 - Project 02: AgentForge */}
         <div className="rounded-[28px] sm:rounded-[32px] bg-black/60 backdrop-blur-xl border border-zinc-800/80 p-6 sm:p-8 flex flex-col justify-between min-h-[320px] sm:min-h-[340px] shadow-2xl group hover:border-orange-500/40 transition-all">
           <div>
             <div className="flex justify-between items-start mb-4">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                 <Link2 size={20} className="sm:w-[22px] sm:h-[22px]" />
               </div>
-              <a href="https://github.com/sayan4312" target="_blank" rel="noreferrer" title="View Bridge on GitHub" className="w-9 h-9 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-700 transition-all">
-                <Github size={16} />
-              </a>
+              <div className="flex items-center gap-2">
+                <a href="https://agent-forge-studio.vercel.app/" target="_blank" rel="noreferrer" title="Live Demo - AgentForge" className="w-9 h-9 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-orange-400 hover:bg-zinc-700 transition-all">
+                  <ExternalLink size={16} />
+                </a>
+                <a href="https://github.com/sayan4312/AgentForge" target="_blank" rel="noreferrer" title="View AgentForge on GitHub" className="w-9 h-9 rounded-full bg-zinc-800/80 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-700 transition-all">
+                  <Github size={16} />
+                </a>
+              </div>
             </div>
 
             <div className="text-emerald-400 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-1">Featured Project 02</div>
-            <h3 className="text-white font-medium text-lg sm:text-xl mb-2">Bridge</h3>
-            <div className="text-xs text-zinc-400 mb-3">Business & Investor Platform</div>
+            <h3 className="text-white font-medium text-lg sm:text-xl mb-2">AgentForge</h3>
+            <div className="text-xs text-zinc-400 mb-3">Autonomous Meta-Engineering Platform</div>
 
             <p className="text-zinc-300 text-xs leading-relaxed mb-3">
-              Multi-role platform connecting business owners and investors for proposal submission, partial funding, and investment tracking.
+              Meta-engineering platform built on Google’s AI stack (Gemini 2.0 Flash, Google ADK, FastMCP, ChromaDB) that turns natural language prompts into production-ready AI agents via an autonomous 4-stage pipeline.
             </p>
           </div>
 
           <div className="flex gap-2 mt-6 flex-wrap">
-            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">React</span>
-            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">Node.js</span>
-            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">Express</span>
-            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">JWT</span>
+            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">Gemini 2.0</span>
+            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">Python</span>
+            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">FastMCP</span>
+            <span className="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-medium border border-zinc-700">ChromaDB</span>
           </div>
         </div>
       </div>

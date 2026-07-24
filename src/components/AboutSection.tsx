@@ -67,14 +67,14 @@ export default function AboutSection() {
           <div className="p-5 sm:p-7 font-mono text-[10px] sm:text-xs text-zinc-300 relative z-10 flex-1 flex flex-col gap-1.5 overflow-x-auto leading-relaxed">
             <div><span className="text-orange-400">const</span> <span className="text-blue-400">developer</span> = {'{'}</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">name:</span> <span className="text-green-400">'Sayan Das'</span>,</div>
-            <div className="pl-4 sm:pl-5"><span className="text-zinc-400">role:</span> <span className="text-green-400">'Full Stack Software Engineer'</span>,</div>
+            <div className="pl-4 sm:pl-5"><span className="text-zinc-400">role:</span> <span className="text-green-400">'Software Engineer'</span>,</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">education:</span> <span className="text-green-400">'B.Tech CSE (Data Science)'</span>,</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">university:</span> <span className="text-green-400">'Anurag University'</span>,</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">cgpa:</span> <span className="text-amber-400">8.97</span>,</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">internship:</span> <span className="text-green-400">'Full Stack @ Unified Mentor'</span>,</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">codeVitaRank:</span> <span className="text-amber-400">2913</span> <span className="text-zinc-500">// Global S13</span>,</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">coreStack:</span> [<span className="text-green-400">'React'</span>, <span className="text-green-400">'Node'</span>, <span className="text-green-400">'MongoDB'</span>, <span className="text-green-400">'Java'</span>],</div>
-            <div className="pl-4 sm:pl-5"><span className="text-zinc-400">projects:</span> [<span className="text-green-400">'PlacementCell'</span>, <span className="text-green-400">'Bridge'</span>],</div>
+            <div className="pl-4 sm:pl-5"><span className="text-zinc-400">projects:</span> [<span className="text-green-400">'Campusnix'</span>, <span className="text-green-400">'AgentForge'</span>],</div>
             <div className="pl-4 sm:pl-5"><span className="text-zinc-400">location:</span> <span className="text-green-400">'Hyderabad, India'</span></div>
             <div>{'};'}</div>
             <br />

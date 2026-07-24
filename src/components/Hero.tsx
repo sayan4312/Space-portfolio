@@ -12,25 +12,25 @@ export default function Hero() {
         {/* Left Column - Text Content */}
         <div className="lg:col-span-7 flex flex-col items-start max-w-xl">
           {/* Tag */}
-          <div className="flex items-center gap-2 text-zinc-300 text-xs sm:text-sm mb-4 sm:mb-6 bg-black/70 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-orange-500/30 text-orange-400 shadow-lg">
+          <div className="flex items-center gap-2 text-zinc-300 text-xs sm:text-sm mb-4 sm:mb-6 bg-black/70 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-orange-500/30 text-orange-400 shadow-lg max-w-full">
             <Globe size={14} className="text-orange-400 shrink-0" />
             <span className="font-semibold uppercase tracking-wider text-[10px] sm:text-[11px] truncate">Full Stack Developer & Software Engineer</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-medium leading-[1.08] tracking-tight text-white mb-5 sm:mb-6">
-            Robust Systems<br />
-            Crafted for<br />
-            Real <span className="italic font-serif text-orange-400">Impact</span>
+            Building<br />
+            Software That<br />
+            Explores <span className="italic font-serif text-orange-400">Beyond</span>
           </h1>
 
           <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-md mb-8 sm:mb-10 leading-relaxed">
-            Software Developer with strong foundations in data structures, algorithms, and core CS concepts, building scalable MERN full-stack web applications.
+            Software Developer passionate about building intelligent software, crafting exceptional user experiences, and turning ambitious ideas into real products.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mb-10 sm:mb-14 w-full">
             <a
               href="#work"
-              className="bg-[#ff3b00] hover:bg-[#e63500] text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 w-full sm:w-auto"
+              className="bg-[#ff3b00] hover:bg-[#e63500] text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 inline-flex w-auto"
             >
               View My Work
               <ArrowRight size={16} />
