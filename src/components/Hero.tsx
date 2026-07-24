@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-8 md:px-12 max-w-[1400px] mx-auto w-full min-h-[85vh] sm:min-h-[90vh] flex flex-col justify-center">
       {/* Background large text */}
-      <div className="absolute -bottom-10 sm:-bottom-20 -left-6 sm:-left-10 text-[24vw] sm:text-[20vw] font-bold text-white/[0.03] -z-10 leading-none tracking-tighter pointer-events-none select-none">
+      <div className="absolute -bottom-10 sm:-bottom-20 left-4 sm:-left-10 text-[24vw] sm:text-[20vw] font-bold text-white/[0.05] sm:text-white/[0.03] -z-10 leading-none tracking-tighter pointer-events-none select-none">
         SAYAN
       </div>
 
@@ -24,7 +24,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-md mb-8 sm:mb-10 leading-relaxed">
-            Software Developer passionate about building  software, crafting exceptional user experiences, and turning ambitious ideas into real products.
+            Software Developer passionate about building software, crafting exceptional user experiences, and turning ambitious ideas into real products.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mb-10 sm:mb-14 w-full">
@@ -49,7 +49,8 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="flex gap-8 sm:gap-16 border-t border-zinc-800/80 pt-6 sm:pt-8 w-full max-w-md relative">
+          {/* Stats - No line border on mobile view */}
+          <div className="flex gap-8 sm:gap-16 border-t-0 sm:border-t border-zinc-800/80 pt-2 sm:pt-8 w-full max-w-md relative">
             <div className="relative">
               <div className="text-3xl sm:text-4xl md:text-5xl font-medium text-white mb-1">20+</div>
               <div className="text-[10px] sm:text-xs text-zinc-400 uppercase tracking-wider">Major Projects</div>
