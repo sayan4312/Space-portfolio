@@ -7,7 +7,7 @@ export default function Navbar() {
   return (
     <nav className="flex items-center justify-between py-4 sm:py-6 px-4 sm:px-8 md:px-12 max-w-[1400px] mx-auto w-full absolute top-0 left-0 right-0 z-50">
       <div className="flex items-center gap-3">
-        <img src="/icon.png" alt="Sayan Das Logo" className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />
+        <img src="/icon.png?v=2" alt="Sayan Das Logo" className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />
         <span className="text-xl sm:text-2xl font-bold tracking-wide text-white">Sayan Das</span>
       </div>
 
