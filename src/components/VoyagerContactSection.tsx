@@ -14,6 +14,7 @@ export default function VoyagerContactSection() {
           Into The Infinite.<br />
           <span className="text-orange-400 italic font-serif">Let's Build The Future.</span>
         </h2>
+
         <p className="text-zinc-400 text-sm sm:text-lg max-w-xl leading-relaxed">
           Open for full-time software engineering roles, full-stack development projects, and innovative tech collaborations.
         </p>
@@ -31,7 +32,7 @@ export default function VoyagerContactSection() {
             <div className="text-[11px] font-mono text-orange-400 uppercase tracking-widest flex items-center gap-2">
               <Send size={14} /> Direct Transmission
             </div>
-            
+
             <div className="text-xl sm:text-2xl md:text-3xl font-medium text-white">
               Ready to collaborate on high-impact systems?
             </div>

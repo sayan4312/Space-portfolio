@@ -272,21 +272,21 @@ export default function App() {
         }}
       />
 
-      {/* Futuristic Scroll Progress Bar Widget (Half Size on Mobile View Only) */}
-      <div className="fixed bottom-16 right-4 sm:bottom-23 sm:right-8 z-[2] pointer-events-none flex flex-col justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2.5 bg-black/85 backdrop-blur-xl border border-orange-500/40 shadow-[0_0_15px_rgba(249,115,22,0.25)] rounded-xl sm:rounded-2xl min-w-[100px] sm:min-w-[180px] scale-90 sm:scale-100 origin-bottom-right">
+      {/* Futuristic Scroll Progress Bar Widget (Desktop/Tablet Only) */}
+      <div className="hidden sm:flex fixed bottom-23 right-8 z-[2] pointer-events-none flex-col justify-center gap-1.5 px-4 py-2.5 bg-black/85 backdrop-blur-xl border border-zinc-800/80 shadow-2xl rounded-2xl min-w-[180px] origin-bottom-right">
         <div className="flex items-center justify-between gap-1.5 sm:gap-3 text-[9px] sm:text-[11px] font-mono tracking-wider">
           <span className="text-orange-400 font-semibold flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse shrink-0" />
             <span className="hidden sm:inline">MISSION PROGRESS</span>
             <span className="sm:hidden uppercase">PROGRESS</span>
           </span>
-          <span className="text-orange-300 font-bold">{scrollPercent}%</span>
+          <span className="text-zinc-300 font-bold">{scrollPercent}%</span>
         </div>
 
-        {/* Glowing progress track */}
+        {/* Progress track */}
         <div className="w-full h-1 sm:h-1.5 bg-zinc-800/90 rounded-full overflow-hidden border border-zinc-700/60">
           <div
-            className="h-full bg-gradient-to-r from-orange-600 via-orange-400 to-amber-300 rounded-full transition-all duration-150 shadow-[0_0_10px_rgba(249,115,22,0.8)]"
+            className="h-full bg-gradient-to-r from-orange-600 to-orange-400 rounded-full transition-all duration-150"
             style={{ width: `${Math.max(2, scrollPercent)}%` }}
           />
         </div>

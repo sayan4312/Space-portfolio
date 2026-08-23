@@ -14,6 +14,7 @@ export default function Navbar() {
       {/* Desktop Links */}
       <div className="hidden md:flex items-center gap-6 bg-zinc-900/70 backdrop-blur-md border border-zinc-800 rounded-full px-6 py-2.5 text-sm text-zinc-300">
         <a href="#work" className="cursor-pointer hover:text-white transition-colors">Work</a>
+        <a href="#projects" className="cursor-pointer hover:text-white transition-colors">Projects</a>
         <a href="#skills" className="cursor-pointer hover:text-white transition-colors">Expertise</a>
         <a href="#about" className="cursor-pointer hover:text-white transition-colors">About Me</a>
         <a href="#contact" className="cursor-pointer hover:text-white transition-colors">Contact</a>
@@ -45,7 +46,14 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="py-2 border-b border-zinc-800/60 hover:text-orange-400 font-medium"
           >
-            Work & Projects
+            Work Experience
+          </a>
+          <a
+            href="#projects"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 border-b border-zinc-800/60 hover:text-orange-400 font-medium"
+          >
+            Featured Projects
           </a>
           <a
             href="#skills"
